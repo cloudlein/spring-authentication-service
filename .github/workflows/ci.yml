@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Use Docker BuildKit for better caching
+      DOCKER_BUILDKIT: 1
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Eclipse Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Cache Maven packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-m2-${{ hashFiles('pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-
+
+      - name: Build and run unit tests
+        run: ./mvnw -B clean verify
+
+      - name: Build Docker image (multistage)
+        run: |
+          docker version
+          docker build --target runtime -t auth-service:ci .
+
+      # Optional: Run the image to smoke‑test the container starts
+      - name: Smoke test Docker container
+        run: |
+          docker run --rm -d --name ci-test -p 8080:8080 auth-service:ci
+          # Wait for Spring Boot health endpoint (max 30s)
+          timeout 30 bash -c "while ! curl -s http://localhost:8080/actuator/health | grep -q 'UP'; do sleep 2; done"
+          docker stop ci-test
+
+      # Disabled image publishing – only build and smoke test

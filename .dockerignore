@@ -1,0 +1,23 @@
+# Maven / Gradle caches
+.mvn/
+.gradle/
+target/
+build/
+
+# IDE & editor files
+*.iml
+.idea/
+.vscode/
+*.swp
+
+# OS artefacts
+Thumbs.db
+.DS_Store
+
+# Git files
+.git
+.gitignore
+
+# Local configuration
+.env
+.env.local
