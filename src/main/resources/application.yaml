@@ -5,10 +5,15 @@ spring:
     active: dev # Default to dev profile for local development
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:auth_db}
-    username: ${POSTGRES_USER:postgres}
-    password: ${POSTGRES_PASSWORD:postgres}
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
 
   jpa:
     open-in-view: false
@@ -33,7 +38,7 @@ app:
   security:
     jwt:
       secret: ${JWT_SECRET}
-      expiration: ${JWT_EXPIRATION:3600000} # 1 hour
-      refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # 7 days
+      expiration: ${JWT_EXPIRATION}
+      refresh-token-expiration: ${JWT_REFRESH_EXPIRATION}
     resend:
       api-key: ${RESEND_API_KEY}

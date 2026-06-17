@@ -3,18 +3,5 @@ spring:
     activate:
       on-profile: dev
 
-  datasource:
-    url: jdbc:postgresql://localhost:5432/auth_db
-    username: postgres
-    password: postgres
-
   jpa:
     show-sql: true
-
-# Development specific overrides
-app:
-  security:
-    jwt:
-      secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970" # Dummy key for dev
-    resend:
-      api-key: "re_dev_placeholder"
